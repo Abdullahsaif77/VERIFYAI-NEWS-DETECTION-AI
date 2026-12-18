@@ -14,11 +14,14 @@ export default function LandingNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#FFA53B]/12 bg-[#0B0D0F]/85 backdrop-blur-xl">
-      {/* Thin warm gradient line at top */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#FFA53B]/50 to-transparent" />
+    <header className="sticky top-0 z-50 border-b border-[#FFA53B]/12 bg-[#0B0D0F]">
+      {/* Subtle warm ambient tint matching hero */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FFA53B]/[0.04] to-transparent" />
 
-      <div className="mx-auto flex h-[82px] max-w-[1440px] items-center justify-between px-6 lg:px-12">
+      {/* Thin warm gradient line at top */}
+      <div className="relative h-px w-full bg-gradient-to-r from-transparent via-[#FFA53B]/50 to-transparent" />
+
+      <div className="relative mx-auto flex h-[82px] max-w-[1440px] items-center justify-between px-6 lg:px-12">
         {/* Brand */}
         <Link href="/" className="group flex items-center gap-3">
           <div className="relative flex h-10 w-10 items-center justify-center border border-[#FFA53B]/40 bg-[#FFA53B]/[0.08] transition-colors group-hover:border-[#FFA53B]/70">
@@ -93,7 +96,7 @@ export default function LandingNavbar() {
 
       {/* Mobile Navigation */}
       {mobileOpen && (
-        <div className="border-t border-[#FFA53B]/12 bg-[#0E1114]/95 backdrop-blur-md lg:hidden">
+        <div className="relative border-t border-[#FFA53B]/12 bg-[#0B0D0F] lg:hidden">
           <nav className="mx-auto flex max-w-[1440px] flex-col gap-1 px-6 py-5">
             {navigation.map((item) => (
               <a

@@ -4,6 +4,7 @@
 import { usePathname } from "next/navigation";
 import{ Header } from "../components/header"
 import LandingNavbar from "@/components/landing/landing-navbar";
+import LandingFooter from "@/components/landing/landing-footer";
 
 export default function SiteShell({
   children,
@@ -19,11 +20,8 @@ export default function SiteShell({
 
       {children}
 
-      {!isLandingPage && (
-        <footer className="border-t border-border px-6 py-8 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} VerifyAI. All rights reserved.
-        </footer>
-      )}
+     {isLandingPage && <LandingFooter />}
+{!isLandingPage && <footer>...</footer>}
     </>
   );
 }
