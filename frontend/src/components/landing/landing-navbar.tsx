@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const navigation = [
   { number: "01", label: "Platform", href: "#platform" },
@@ -67,20 +67,6 @@ export default function LandingNavbar() {
               SYSTEM ONLINE
             </span>
           </div>
-
-          <div className="h-6 w-px bg-[#FFA53B]/15" />
-
-          <Link
-            href="/analyze"
-            className="group relative flex items-center gap-2.5 overflow-hidden bg-gradient-to-b from-[#FFB958] to-[#FF9A2E] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#0B0D0F] shadow-[0_0_20px_-6px_rgba(255,165,59,0.7)] transition-all hover:shadow-[0_0_28px_-4px_rgba(255,165,59,0.9)]"
-          >
-            <span className="relative z-10">START ANALYZING</span>
-            <ArrowUpRight
-              size={14}
-              className="relative z-10 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-            <span className="absolute inset-0 -translate-x-full bg-white/20 transition-transform duration-500 group-hover:translate-x-0" />
-          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -111,15 +97,6 @@ export default function LandingNavbar() {
                 {item.label}
               </a>
             ))}
-
-            <Link
-              href="/analyze"
-              onClick={() => setMobileOpen(false)}
-              className="mt-4 flex items-center justify-center gap-2 bg-gradient-to-b from-[#FFB958] to-[#FF9A2E] px-5 py-3 text-sm font-semibold text-[#0B0D0F]"
-            >
-              START ANALYZING
-              <ArrowUpRight size={16} />
-            </Link>
           </nav>
         </div>
       )}

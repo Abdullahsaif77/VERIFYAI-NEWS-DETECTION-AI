@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Activity, ShieldCheck, Globe2 } from "lucide-react";
+import { Activity, ShieldCheck, Globe2, ArrowUpRight } from "lucide-react";
 import dynamic from "next/dynamic";
 
 const Globe = dynamic(() => import("./globe"), {
@@ -57,12 +57,13 @@ export default function HeroSection() {
             sources, and explainable AI signals — all in one unified pipeline.
           </p>
 
+          {/* CTA buttons */}
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link
-              href="/analyze"
+              href="/dashboard"
               className="group relative inline-flex items-center gap-2.5 overflow-hidden bg-gradient-to-b from-[#FFB958] to-[#FF9A2E] px-5 py-3 text-[13px] font-semibold text-[#0B0D0F] shadow-[0_0_24px_-6px_rgba(255,165,59,0.65)] transition-all hover:shadow-[0_0_34px_-4px_rgba(255,165,59,0.85)]"
             >
-              <span className="relative z-10">START ANALYZING</span>
+              <span className="relative z-10">GO TO DASHBOARD</span>
               <ArrowUpRight
                 size={15}
                 className="relative z-10 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -70,13 +71,13 @@ export default function HeroSection() {
               <span className="absolute inset-0 -translate-x-full bg-white/20 transition-transform duration-500 group-hover:translate-x-0" />
             </Link>
 
-            <a
-              href="#platform"
+            <Link
+              href="/auth/signin"
               className="group inline-flex items-center gap-2 border border-[#FFA53B]/25 bg-transparent px-5 py-3 text-[13px] font-medium text-[#E7E9E9] transition-colors hover:border-[#FFA53B]/60 hover:text-[#FFD27A]"
             >
-              EXPLORE PLATFORM
+              SIGNIN
               <span className="h-px w-4 bg-[#FFA53B]/40 transition-all group-hover:w-7 group-hover:bg-[#FFA53B]" />
-            </a>
+            </Link>
           </div>
 
           {/* Stat / feature row */}
